@@ -38,7 +38,7 @@ func slugify(text, sep string, lower bool) string {
 		switch {
 		case unicode.Is(unicode.Han, r):
 			// 中文逐字保留（slug 保留中文也可读，且对中文 URL 友好）。
-			if prevSep && b.Len() > 0 && !strings.HasSuffix(b.String(), sep) {
+			if prevSep && b.Len() > 0 {
 				b.WriteString(sep)
 			}
 			b.WriteRune(r)
@@ -57,10 +57,15 @@ func slugify(text, sep string, lower bool) string {
 		}
 	}
 	out := b.String()
-	out = strings.Trim(out, sep)
-	// 折叠连续分隔符。
+	// 先折叠连续分隔符，再按整串裁剪首尾，避免 strings.Trim 把 sep 当成字符集误删内容。
 	for strings.Contains(out, sep+sep) {
 		out = strings.ReplaceAll(out, sep+sep, sep)
+	}
+	for strings.HasPrefix(out, sep) {
+		out = strings.TrimPrefix(out, sep)
+	}
+	for strings.HasSuffix(out, sep) {
+		out = strings.TrimSuffix(out, sep)
 	}
 	return out
 }
