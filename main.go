@@ -1,11 +1,14 @@
 // go-slug 把标题/中文文本转成 URL 友好的 slug（英文小写、连字符连接）。
 // 子命令：
-//   (默认) <文本>           直接转换
-//   -sep <字符>            自定义分隔符（默认 -）
-//   -lower false           不大写转小写（默认转）
+//
+//	(默认) <文本>           直接转换
+//	-sep <字符>            自定义分隔符（默认 -）
+//	-lower false           不大写转小写（默认转）
+//
 // 例：
-//   go run . "Hello, 世界！Go 编程"
-//   go run . -sep _ "My First Post"
+//
+//	go run . "Hello, 世界！Go 编程"
+//	go run . -sep _ "My First Post"
 package main
 
 import (
